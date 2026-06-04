@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagnóstico em Marketing — Matriz Estratégica</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --purple: #6C5CE7;
+    --purple-light: #a29bfe;
+    --purple-dark: #4834d4;
+    --bg: #fafaf8;
+    --surface: #ffffff;
+    --border: #e8e6e0;
+    --text: #1a1917;
+    --muted: #6b6860;
+    --accent: #fd79a8;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* Hero header */
+  .hero {
+    background: #1a1917;
+    color: #fafaf8;
+    padding: 4rem 2rem 3rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 30% 60%, rgba(108,92,231,0.3) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, rgba(253,121,168,0.15) 0%, transparent 50%);
+  }
+  .hero-inner { position: relative; max-width: 680px; margin: 0 auto; }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(108,92,231,0.25);
+    color: var(--purple-light);
+    border: 1px solid rgba(108,92,231,0.4);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 100px;
+    margin-bottom: 1.25rem;
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 400;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+    color: #fafaf8;
+  }
+  .hero h1 em { font-style: italic; color: var(--purple-light); }
+  .hero p {
+    font-size: 14px;
+    color: rgba(250,250,248,0.65);
+    max-width: 520px;
+    margin: 0 auto 2rem;
+    line-height: 1.7;
+  }
+  .hero-meta {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    font-size: 12px;
+    color: rgba(250,250,248,0.45);
+  }
+  .hero-meta span { display: flex; align-items: center; gap: 6px; }
+
+  /* Progress */
+  .progress-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 2rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .progress-track {
+    flex: 1;
+    height: 3px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--purple);
+    border-radius: 2px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+  .progress-pct { font-size: 12px; color: var(--muted); min-width: 36px; text-align: right; }
+
+  /* Layout */
+  .form-body { max-width: 720px; margin: 0 auto; padding: 2.5rem 2rem 4rem; }
+
+  /* Sections */
+  .section { margin-bottom: 3rem; }
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 1.5rem;
+  }
+  .section-num {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: var(--purple);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 500;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .section-title-wrap h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.35rem;
+    font-weight: 400;
+    color: var(--text);
+  }
+  .section-title-wrap p {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* Fields */
+  .field { margin-bottom: 1.5rem; }
+  .field-label {
+    font-size: 14px;
+    color: var(--text);
+    margin-bottom: 8px;
+    display: block;
+    line-height: 1.5;
+  }
+  .field-label .req { color: var(--purple); margin-left: 2px; }
+
+  textarea, input[type="text"], select {
+    width: 100%;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    outline: none;
+  }
+  textarea { min-height: 88px; resize: vertical; line-height: 1.6; }
+  textarea:focus, input[type="text"]:focus, select:focus {
+    border-color: var(--purple);
+    box-shadow: 0 0 0 3px rgba(108,92,231,0.1);
+  }
+
+  /* Radio / checkbox pills */
+  .options { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .opt-label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 14px;
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.15s;
+    background: var(--surface);
+    user-select: none;
+  }
+  .opt-label:hover { border-color: var(--purple-light); background: #f5f3ff; }
+  .opt-label input { display: none; }
+  .opt-label.checked {
+    background: var(--purple);
+    border-color: var(--purple);
+    color: #fff;
+  }
+
+  /* Scale */
+  .scale-wrap { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
+  .scale-lbl { font-size: 12px; color: var(--muted); }
+  .scale-btns { display: flex; gap: 6px; }
+  .scale-btn {
+    width: 44px; height: 44px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.15s;
+  }
+  .scale-btn:hover { border-color: var(--purple-light); color: var(--purple); }
+  .scale-btn.active { background: var(--purple); border-color: var(--purple); color: #fff; }
+
+  /* Divider */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 2.5rem 0;
+  }
+
+  /* Submit */
+  .submit-area { text-align: center; padding-top: 1rem; }
+  .submit-btn {
+    background: var(--purple);
+    color: #fff;
+    border: none;
+    border-radius: 100px;
+    padding: 14px 40px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.1s;
+    letter-spacing: 0.01em;
+  }
+  .submit-btn:hover { background: var(--purple-dark); }
+  .submit-btn:active { transform: scale(0.98); }
+
+  /* Success screen */
+  .success-screen {
+    display: none;
+    text-align: center;
+    padding: 4rem 2rem;
+    max-width: 560px;
+    margin: 0 auto;
+  }
+  .success-icon {
+    width: 64px; height: 64px;
+    background: #eefaf3;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-size: 28px;
+  }
+  .success-screen h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.75rem;
+    font-weight: 400;
+    margin-bottom: 0.75rem;
+  }
+  .success-screen p { color: var(--muted); font-size: 14px; line-height: 1.7; }
+
+  /* Summary table */
+  .summary {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-top: 2rem;
+    text-align: left;
+  }
+  .summary h3 {
+    font-family: 'DM Serif Display', serif;
+    font-weight: 400;
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+    color: var(--text);
+  }
+  .summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    gap: 12px;
+  }
+  .summary-row:last-child { border-bottom: none; }
+  .summary-row .lbl { color: var(--muted); flex-shrink: 0; width: 140px; }
+  .summary-row .val { color: var(--text); text-align: right; }
+
+  @media (max-width: 600px) {
+    .hero { padding: 3rem 1.25rem 2.5rem; }
+    .form-body { padding: 2rem 1.25rem 3rem; }
+    .scale-wrap { flex-direction: column; align-items: flex-start; }
+    .hero-meta { flex-direction: column; gap: 0.5rem; align-items: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <span class="hero-badge">Diagnóstico Estratégico</span>
+    <h1>Marketing — <em>Matriz</em><br>Estratégica</h1>
+    <p>Mapeamento do momento atual da organização com base em quatro pilares críticos. Todas as informações recolhidas são tratadas de forma confidencial.</p>
+    <div class="hero-meta">
+      <span>⏱ 10 a 15 minutos</span>
+      <span>🔒 Confidencial</span>
+      <span>📋 4 pilares</span>
+    </div>
+  </div>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-track"><div class="progress-fill" id="prog"></div></div>
+  <span class="progress-pct" id="prog-pct">0%</span>
+</div>
+
+<div class="form-body" id="form-body">
+
+  <!-- CARACTERIZAÇÃO -->
+  <div class="section">
+    <div class="section-label">
+      <div class="section-num">0</div>
+      <div class="section-title-wrap">
+        <h2>Caracterização do inquirido</h2>
+        <p>Perfil e enquadramento na organização</p>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Género <span class="req">*</span></label>
+      <div class="options">
+        <label class="opt-label"><input type="radio" name="genero" value="Feminino"> Feminino</label>
+        <label class="opt-label"><input type="radio" name="genero" value="Masculino"> Masculino</label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Idade <span class="req">*</span></label>
+      <div class="options">
+        <label class="opt-label"><input type="radio" name="idade" value="Menos de 25 anos"> Menos de 25 anos</label>
+        <label class="opt-label"><input type="radio" name="idade" value="25–34 anos"> 25–34 anos</label>
+        <label class="opt-label"><input type="radio" name="idade" value="35–44 anos"> 35–44 anos</label>
+        <label class="opt-label"><input type="radio" name="idade" value="45–54 anos"> 45–54 anos</label>
+        <label class="opt-label"><input type="radio" name="idade" value="55 anos ou mais"> 55 anos ou mais</label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Nível de escolaridade</label>
+      <select name="escolaridade">
+        <option value="">Selecionar...</option>
+        <option>Ensino primário</option>
+        <option>I Ciclo</option>
+        <option>II Ciclo</option>
+        <option>Bacharelato</option>
+        <option>Licenciatura</option>
+        <option>Pós-graduação</option>
+        <option>Mestrado</option>
+        <option>Doutoramento</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Empresa <span class="req">*</span></label>
+      <input type="text" name="empresa" placeholder="Nome da empresa">
+    </div>
+
+    <div class="field">
+      <label class="field-label">Cargo <span class="req">*</span></label>
+      <input type="text" name="cargo" placeholder="O seu cargo">
+    </div>
+
+    <div class="field">
+      <label class="field-label">Tempo de trabalho</label>
+      <div class="options">
+        <label class="opt-label"><input type="radio" name="tempo" value="Menos de 1 ano"> Menos de 1 ano</label>
+        <label class="opt-label"><input type="radio" name="tempo" value="1 a 3 anos"> 1 a 3 anos</label>
+        <label class="opt-label"><input type="radio" name="tempo" value="4 a 6 anos"> 4 a 6 anos</label>
+        <label class="opt-label"><input type="radio" name="tempo" value="7 a 10 anos"> 7 a 10 anos</label>
+        <label class="opt-label"><input type="radio" name="tempo" value="Mais de 10 anos"> Mais de 10 anos</label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Tipo de vínculo</label>
+      <div class="options">
+        <label class="opt-label"><input type="radio" name="vinculo" value="Efetivo"> Efetivo</label>
+        <label class="opt-label"><input type="radio" name="vinculo" value="Colaborador"> Colaborador</label>
+        <label class="opt-label"><input type="radio" name="vinculo" value="Estagiário"> Estagiário</label>
+        <label class="opt-label"><input type="radio" name="vinculo" value="Outra"> Outra</label>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ESTRATÉGIA -->
+  <div class="section">
+    <div class="section-label">
+      <div class="section-num">1</div>
+      <div class="section-title-wrap">
+        <h2>Estratégia</h2>
+        <p>Posicionamento de mercado, propostas de valor e vantagens competitivas</p>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Se tivesses de explicar o posicionamento da tua empresa numa frase a alguém que não conhece nada do teu mercado, como o descreverias? <span class="req">*</span></label>
+      <textarea name="posicionamento" placeholder="Descreve em poucas palavras..."></textarea>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Imagina que um cliente está entre ti e o teu maior concorrente. O que te faz diferente? O que é que só tu consegues oferecer? <span class="req">*</span></label>
+      <textarea name="diferenciacao" placeholder="O que te distingue..."></textarea>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Quando pensas no teu cliente ideal — aquele que mais te faz sentido trabalhar — como o descreverias? <span class="req">*</span></label>
+      <textarea name="cliente_ideal" placeholder="Não precisa ser perfeito, apenas honesto..."></textarea>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Se um cliente te perguntasse "o que é que realmente ganho ao escolher-vos?", o que lhe dirias? Qual é o valor central que entregas? <span class="req">*</span></label>
+      <textarea name="valor_central" placeholder="O valor que entregas..."></textarea>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Olhando para trás, sentes que o que prometes ao cliente é exatamente o que ele recebe? <span class="req">*</span></label>
+      <div class="scale-wrap">
+        <span class="scale-lbl">Grande desfasamento</span>
+        <div class="scale-btns" id="scale-promessa">
+          <button type="button" class="scale-btn" data-val="1" onclick="setScale('scale-promessa',1)">1</button>
+          <button type="button" class="scale-btn" data-val="2" onclick="setScale('scale-promessa',2)">2</button>
+          <button type="button" class="scale-btn" data-val="3" onclick="setScale('scale-promessa',3)">3</button>
+          <button type="button" class="scale-btn" data-val="4" onclick="setScale('scale-promessa',4)">4</button>
+          <button type="button" class="scale-btn" data-val="5" onclick="setScale('scale-promessa',5)">5</button>
+        </div>
+        <span class="scale-lbl">Total coerência</span>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Justifique <span class="req">*</span></label>
+      <textarea name="justif_promessa" placeholder="Explica a tua avaliação..."></textarea>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Se alguém te perguntasse "o que é que a tua marca representa?", a tua resposta seria imediata e clara, ou hesitarias? <span class="req">*</span></label>
+      <div class="options">
+        <label class="opt-label"><input type="radio" name="marca_representa" value="Imediata e clara"> Imediata e clara</label>
+        <label class="opt-label"><input type="radio" name="marca_representa" value="Hesitaria"> Hesitaria</label>
+        <label class="opt-label"><input type="radio" name="marca_representa" value="Não sei bem o que diria"> Não sei bem o que diria</label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">No mercado onde operas, o que te diferencia mais? <span class="req">*</span></label>
+      <div class="options">
+        <label class="opt-label"><input type="radio" name="diferenciador" value="Preço"> Preço</label>
+        <label class="opt-label"><input type="radio" name="diferenciador" value="Valor"> Valor</label>
+        <label class="opt-label"><input type="radio" name="diferenciador" value="Nicho"> Nicho</label>
+        <label class="opt-label"><input type="radio" name="diferenciador" value="Autoridade"> Autoridade</label>
+        <label class="opt-label"><input type="radio" name="diferenciador" value="Não tenho certeza"> Não tenho certeza</label>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- DEMANDA -->
+  <div class="section">
+    <div class="section-label">
+      <div class="section-num">2</div>
+      <div class="section-title-wrap">
+        <h2>Demanda</h2>
+        <p>Mercado-alvo, necessidades dos clientes e tendências de consumo</p>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">De forma realista, quantos contactos interessados (leads) chegam até ti por mês? <span class="req">*</span></label>
+      <textarea name="leads_mes" placeholder="Uma média honesta serve..."></textarea>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Quais canais realmente funcionam e trazem resultados? <span class="req">*</span></label>
+      <div class="options">
+        <label class="opt-label"><input type="checkbox" name="canal" value="Orgânico"> Orgânico</label>
+        <label class="opt-label"><input type="checkbox" name="canal" value="Pago"> Pago</label>
+        <label class="opt-label"><input type="checkbox" name="canal" value="Indicação"> Indicação</label>
+        <label class="opt-label"><input type="checkbox" name="canal" value="Outro"> Outro</label>
+      </div>
+      <input type="text" name="canal_outro" placeholder="Especificar outro canal..." style="margin-top:10px;">
+    </div>
+
+    <div class="field">
+      <label class="field-label">Se olhares para as campanhas que tens corrido agora — sentes que estão a funcionar? <span class="req">*</span></label>
+      <div class="options">
+        <label class="opt-label"><input type="radio" name="campanhas" value="Estão a funcionar"> Estão a funcionar</label>
+        <label class="opt-label"><input type="radio" name="campanhas" value="Estão a desperdiçar dinheiro"> Estão a desperdiçar dinheiro</label>
+        <label class="opt-label"><input type="radio" name="campanhas" value="Não sei avaliar"> Não sei avaliar</label>
+        <label class="opt-label"><input type="radio" name="campanhas" value="Não tenho campanhas ativas"> Não tenho campanhas ativas</label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Se mostrasses a tua oferta a alguém que não conhece o teu negócio, achas que perceberia imediatamente o que estás a vender? <span class="req">*</span></label>
+      <div class="options">
+        <label class="opt-label"><input type="radio" name="clareza_oferta" value="Sim, perceberia"> Sim, perceberia</label>
+        <label class="opt-label"><input type="radio" name="clareza_oferta" value="Não, ficaria confuso"> Não, ficaria confuso</label>
+        <label class="opt-label"><input type="radio" name="clareza_oferta" value="Parcialmente"> Parcialmente</label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">A geração de contactos é algo previsível e constante, ou vive de altos e baixos que nunca sabes explicar? <span class="req">*</span></label>
+      <textarea name="previsibilidade" placeholder="Descreve a situação atual..."></textarea>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Já te aconteceu alguém perguntar "mas o que é que vocês fazem mesmo?" após ver a tua comunicação? <span class="req">*</span></label>
+      <div class="options">
+        <label class="opt-label"><input type="radio" name="clareza_com" value="Sim, acontece"> Sim, acontece</label>
+        <label class="opt-label"><input type="radio" name="clareza_com" value="Raramente"> Raramente</label>
+        <label class="opt-label"><input type="radio" name="clareza_com" value="Nunca aconteceu"> Nunca aconteceu</label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Quando foi a última vez que testaste algo novo numa campanha? <span class="req">*</span></label>
+      <div class="options">
+        <label class="opt-label"><input type="radio" name="teste_campanha" value="Testo regularmente"> Testo regularmente</label>
+        <label class="opt-label"><input type="radio" name="teste_campanha" value="Testo ocasionalmente"> Testo ocasionalmente</label>
+        <label class="opt-label"><input type="radio" name="teste_campanha" value="Não testo — faço sempre o mesmo"> Não testo — faço sempre o mesmo</label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">O teu maior problema neste momento é: <span class="req">*</span></label>
+      <div class="options">
+        <label class="opt-label"><input type="radio" name="problema" value="Falta de tráfego"> Falta de tráfego</label>
+        <label class="opt-label"><input type="radio" name="problema" value="Falta de conversão"> Falta de conversão</label>
+        <label class="opt-label"><input type="radio" name="problema" value="Ambos"> Ambos</label>
+        <label class="opt-label"><input type="radio" name="problema" value="Não sei identificar"> Não sei identificar</label>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- GESTÃO -->
+  <div class="section">
+    <div class="section-label">
+      <div class="section-num">3</div>
+      <div class="section-title-wrap">
+        <h2>Gestão</h2>
+        <p>Processos de venda, canais de distribuição e dinâmicas da equipa comercial</p>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Descreve como é que um contacto passa a ser cliente na tua empresa. Quais são os passos? <span class="req">*</span></label>
+      <textarea name="processo_venda" placeholder="Ou cada um faz à sua maneira?"></textarea>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Tens algum mapa ou estrutura do funil de vendas? <span class="req">*</span></label>
+      <div class="options">
+        <label class="opt-label"><input type="radio" name="funil" value="Sim, mapeado"> Sim, mapeado</label>
+        <label class="opt-label"><input type="radio" name="funil" value="Sim, mas informalmente"> Sim, mas informalmente</label>
+        <label class="opt-label"><input type="radio" name="funil" value="Não existe"> Não existe</label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">De cada 100 contactos que chegam, quantos realmente compram? Tens noção deste número? <span class="req">*</span></label>
+      <textarea name="taxa_conversao" placeholder="Ou é um mistério?"></textarea>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Olhando para as vendas que perdeste nos últimos meses, onde é que a maioria caiu fora? <span class="req">*</span></label>
+      <textarea name="vendas_perdidas" placeholder="Primeiro contacto, proposta, preço, decisão final..."></textarea>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Quando um cliente contacta a tua empresa, o atendimento é consistente? <span class="req">*</span></label>
+      <div class="options">
+        <label class="opt-label"><input type="radio" name="atendimento" value="Consistente e padronizado"> Consistente e padronizado</label>
+        <label class="opt-label"><input type="radio" name="atendimento" value="Depende muito de quem atende"> Depende muito de quem atende</label>
+        <label class="opt-label"><input type="radio" name="atendimento" value="Maioritariamente improvisado"> Maioritariamente improvisado</label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Se te perguntasse "quantas vendas fizeste ontem e qual foi o custo", conseguirias responder sem abrir nada? <span class="req">*</span></label>
+      <div class="options">
+        <label class="opt-label"><input type="radio" name="dados_vendas" value="Responderia logo"> Responderia logo</label>
+        <label class="opt-label"><input type="radio" name="dados_vendas" value="Precisava de procurar"> Precisava de procurar</label>
+        <label class="opt-label"><input type="radio" name="dados_vendas" value="Não sei onde procurar"> Não sei onde procurar</label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">A tua equipa segue processos definidos para vender e atender? <span class="req">*</span></label>
+      <div class="scale-wrap">
+        <span class="scale-lbl">Total improviso</span>
+        <div class="scale-btns" id="scale-processo">
+          <button type="button" class="scale-btn" data-val="1" onclick="setScale('scale-processo',1)">1</button>
+          <button type="button" class="scale-btn" data-val="2" onclick="setScale('scale-processo',2)">2</button>
+          <button type="button" class="scale-btn" data-val="3" onclick="setScale('scale-processo',3)">3</button>
+          <button type="button" class="scale-btn" data-val="4" onclick="setScale('scale-processo',4)">4</button>
+          <button type="button" class="scale-btn" data-val="5" onclick="setScale('scale-processo',5)">5</button>
+        </div>
+        <span class="scale-lbl">Processo rigoroso</span>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Já perdeste uma venda por demorares demasiado tempo a responder a um contacto? <span class="req">*</span></label>
+      <div class="options">
+        <label class="opt-label"><input type="radio" name="velocidade_resp" value="Sim, perdi vendas por isso"> Sim, perdi vendas por isso</label>
+        <label class="opt-label"><input type="radio" name="velocidade_resp" value="Acho que sim, mas não tenho certeza"> Acho que sim, mas não tenho certeza</label>
+        <label class="opt-label"><input type="radio" name="velocidade_resp" value="Não, o tempo não parece ser o fator principal"> Não, o tempo não parece ser o fator principal</label>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- CLIENTES -->
+  <div class="section">
+    <div class="section-label">
+      <div class="section-num">4</div>
+      <div class="section-title-wrap">
+        <h2>Clientes</h2>
+        <p>Relações duradouras vs. ciclo eterno de conquista de novos clientes</p>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Dos teus clientes atuais, quantos voltam a comprar? Tens noção desta taxa? <span class="req">*</span></label>
+      <textarea name="retencao" placeholder="Ou nunca paraste para medir?"></textarea>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Tens alguma estratégia consciente para manter os clientes que já conquistaste? <span class="req">*</span></label>
+      <div class="options">
+        <label class="opt-label"><input type="radio" name="estrategia_retencao" value="Tenho estratégia estruturada"> Tenho estratégia estruturada</label>
+        <label class="opt-label"><input type="radio" name="estrategia_retencao" value="Faço alguma coisa, mas informalmente"> Faço alguma coisa, mas informalmente</label>
+        <label class="opt-label"><input type="radio" name="estrategia_retencao" value="Não faço nada de propositado"> Não faço nada de propositado</label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Depois de fazeres uma venda, manténs contacto com o cliente? <span class="req">*</span></label>
+      <div class="options">
+        <label class="opt-label"><input type="radio" name="pos_venda" value="Sim, contacto regularmente"> Sim, contacto regularmente</label>
+        <label class="opt-label"><input type="radio" name="pos_venda" value="Ocasionalmente"> Ocasionalmente</label>
+        <label class="opt-label"><input type="radio" name="pos_venda" value="Não, ele desaparece do radar"> Não, ele desaparece do radar</label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Tens clientes que compraram uma vez e nunca mais voltaram? Sabes quem são? <span class="req">*</span></label>
+      <div class="options">
+        <label class="opt-label"><input type="radio" name="clientes_perdidos" value="Sei quem são e tento reativá-los"> Sei quem são e tento reativá-los</label>
+        <label class="opt-label"><input type="radio" name="clientes_perdidos" value="Sei que existem, mas não faço nada"> Sei que existem, mas não faço nada</label>
+        <label class="opt-label"><input type="radio" name="clientes_perdidos" value="Não sei nem quem são"> Não sei nem quem são</label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Sabes realmente o que os teus clientes pensam de ti? Medes satisfação de alguma forma? <span class="req">*</span></label>
+      <div class="options">
+        <label class="opt-label"><input type="radio" name="satisfacao" value="Sim, meço regularmente"> Sim, meço regularmente</label>
+        <label class="opt-label"><input type="radio" name="satisfacao" value="Ocasionalmente"> Ocasionalmente</label>
+        <label class="opt-label"><input type="radio" name="satisfacao" value="Nunca medi"> Nunca medi</label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Tens algum caminho definido para o cliente após a compra — sequência de contactos, acompanhamento? <span class="req">*</span></label>
+      <div class="options">
+        <label class="opt-label"><input type="radio" name="jornada_pos" value="Sim, tenho jornada definida"> Sim, tenho jornada definida</label>
+        <label class="opt-label"><input type="radio" name="jornada_pos" value="Não, ficam à deriva"> Não, ficam à deriva</label>
+        <label class="opt-label"><input type="radio" name="jornada_pos" value="Em desenvolvimento"> Em desenvolvimento</label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Os teus clientes voltam porque realmente querem estar contigo, ou porque os lembras que existes? <span class="req">*</span></label>
+      <div class="options">
+        <label class="opt-label"><input type="radio" name="motivacao_retorno" value="Voltam porque querem"> Voltam porque querem</label>
+        <label class="opt-label"><input type="radio" name="motivacao_retorno" value="Preciso de os estimular"> Preciso de os estimular</label>
+        <label class="opt-label"><input type="radio" name="motivacao_retorno" value="Um pouco de ambos"> Um pouco de ambos</label>
+        <label class="opt-label"><input type="radio" name="motivacao_retorno" value="Não sei bem"> Não sei bem</label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Se parasses de buscar novos clientes hoje, o teu negócio sobreviveria com os que já tens? <span class="req">*</span></label>
+      <div class="options">
+        <label class="opt-label"><input type="radio" name="sobrevivencia" value="Sobreviveriam bem"> Sobreviveriam bem</label>
+        <label class="opt-label"><input type="radio" name="sobrevivencia" value="Aguentaria um tempo"> Aguentaria um tempo</label>
+        <label class="opt-label"><input type="radio" name="sobrevivencia" value="Depende quase só de novos clientes"> Depende quase só de novos clientes</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="submit-area">
+    <button class="submit-btn" onclick="submitForm()">Submeter diagnóstico →</button>
+  </div>
+</div>
+
+<!-- SUCCESS SCREEN -->
+<div class="success-screen" id="success-screen">
+  <div class="success-icon">✓</div>
+  <h2>Diagnóstico submetido</h2>
+  <p>Obrigado pelo teu tempo e honestidade. As respostas foram registadas com sucesso e serão analisadas de forma confidencial para desenvolver o teu plano de ação.</p>
+  <div class="summary" id="summary-box"></div>
+</div>
+
+<script>
+  // Radio/checkbox pill styling
+  document.addEventListener('change', function(e) {
+    const input = e.target;
+    if (input.type === 'radio') {
+      document.querySelectorAll('input[name="'+input.name+'"]').forEach(r => {
+        r.closest('.opt-label').classList.remove('checked');
+      });
+      input.closest('.opt-label').classList.add('checked');
+    } else if (input.type === 'checkbox') {
+      input.closest('.opt-label').classList.toggle('checked', input.checked);
+    }
+    updateProgress();
+  });
+
+  document.querySelectorAll('textarea, input[type="text"], select').forEach(el => {
+    el.addEventListener('input', updateProgress);
+  });
+
+  function setScale(id, val) {
+    document.querySelectorAll('#'+id+' .scale-btn').forEach(b => {
+      b.classList.toggle('active', parseInt(b.dataset.val) === val);
+    });
+    updateProgress();
+  }
+
+  function updateProgress() {
+    let filled = 0, total = 0;
+    // Radios: count each group once
+    const radioGroups = {};
+    document.querySelectorAll('input[type=radio]').forEach(r => {
+      radioGroups[r.name] = radioGroups[r.name] || {checked: false};
+      if (r.checked) radioGroups[r.name].checked = true;
+    });
+    Object.values(radioGroups).forEach(g => { total++; if (g.checked) filled++; });
+    // Scales
+    document.querySelectorAll('.scale-btns').forEach(s => {
+      total++;
+      if (s.querySelector('.active')) filled++;
+    });
+    // Textareas
+    document.querySelectorAll('textarea').forEach(t => {
+      total++;
+      if (t.value.trim().length > 3) filled++;
+    });
+    // Required text inputs
+    ['empresa','cargo'].forEach(n => {
+      const el = document.querySelector('input[name="'+n+'"]');
+      if (el) { total++; if (el.value.trim()) filled++; }
+    });
+    const pct = Math.round((filled/total)*100);
+    document.getElementById('prog').style.width = pct+'%';
+    document.getElementById('prog-pct').textContent = pct+'%';
+  }
+
+  function getVal(name) {
+    const r = document.querySelector('input[name="'+name+'"]:checked');
+    return r ? r.value : '';
+  }
+  function getChecked(name) {
+    return Array.from(document.querySelectorAll('input[name="'+name+'"]:checked')).map(c=>c.value).join(', ');
+  }
+  function getScale(id) {
+    const a = document.querySelector('#'+id+' .active');
+    return a ? a.dataset.val : '';
+  }
+  function getTxt(name) {
+    const el = document.querySelector('[name="'+name+'"]');
+    return el ? el.value.trim() : '';
+  }
+
+  function submitForm() {
+    const empresa = getTxt('empresa');
+    const cargo = getTxt('cargo');
+    if (!empresa || !cargo) {
+      alert('Por favor preenche pelo menos a empresa e o cargo antes de submeter.');
+      return;
+    }
+
+    const rows = [
+      ['Empresa', empresa],
+      ['Cargo', cargo],
+      ['Género', getVal('genero')],
+      ['Idade', getVal('idade')],
+      ['Tempo de trabalho', getVal('tempo')],
+      ['Tipo de vínculo', getVal('vinculo')],
+      ['Diferenciador principal', getVal('diferenciador')],
+      ['Coerência promessa/entrega', getScale('scale-promessa')+'/5'],
+      ['Clareza da marca', getVal('marca_representa')],
+      ['Campanhas atuais', getVal('campanhas')],
+      ['Clareza da oferta', getVal('clareza_oferta')],
+      ['Testes em campanhas', getVal('teste_campanha')],
+      ['Problema principal', getVal('problema')],
+      ['Funil de vendas', getVal('funil')],
+      ['Consistência no atendimento', getVal('atendimento')],
+      ['Acesso a dados de vendas', getVal('dados_vendas')],
+      ['Rigor de processos', getScale('scale-processo')+'/5'],
+      ['Velocidade de resposta', getVal('velocidade_resp')],
+      ['Estratégia de retenção', getVal('estrategia_retencao')],
+      ['Contacto pós-venda', getVal('pos_venda')],
+      ['Clientes inativos', getVal('clientes_perdidos')],
+      ['Medição de satisfação', getVal('satisfacao')],
+      ['Jornada pós-compra', getVal('jornada_pos')],
+      ['Motivação de retorno', getVal('motivacao_retorno')],
+      ['Sustentabilidade sem novos clientes', getVal('sobrevivencia')],
+    ];
+
+    let html = '<h3>Resumo das respostas</h3>';
+    rows.filter(r=>r[1]).forEach(r => {
+      html += '<div class="summary-row"><span class="lbl">'+r[0]+'</span><span class="val">'+r[1]+'</span></div>';
+    });
+    document.getElementById('summary-box').innerHTML = html;
+    document.getElementById('form-body').style.display = 'none';
+    document.getElementById('success-screen').style.display = 'block';
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+</script>
+</body>
+</html>
